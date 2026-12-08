@@ -359,6 +359,7 @@ header {
 
   .movie__header h2 {
     font-size: 15px;
+    color: #14171f;
   }
 
   #filter {

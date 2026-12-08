@@ -17,14 +17,12 @@
 
 body {
   color: #242424;
-   background-color: var(--ivory-surface);
-  border-bottom: 1px solid var(--plum-border);
+  background-color: var(--ivory-surface);
 }
 
-
-    header {
-  background-color: var( --royal-plum);
-  border-bottom: 1px solid var( --muted-plum);
+header {
+  background-color: var(--royal-plum);
+  border-bottom: 1px solid var(--muted-plum);
   width: 100%;
 }
 
@@ -40,7 +38,6 @@ body {
   width: 100%;
 }
 
-
 /* Navbar */
 .nav {
   display: flex;
@@ -51,7 +48,6 @@ body {
   max-width: 1200px;
   margin: 0 auto;
   padding: 16px 24px;
-
 }
 
 .nav__logo {
@@ -71,7 +67,7 @@ body {
 .nav__search {
   flex: 1;
   max-width: 300px;
- margin-right: 40%;
+  margin-right: 40%;
 }
 
 .search-box {
@@ -94,8 +90,8 @@ body {
 }
 
 .search-box__input:focus {
-  border-color: #242424;
-  box-shadow: 0 0 0 3px rgba(36, 36, 36, 0.08);
+  border-color: var(--plum-hover);
+  box-shadow: 0 0 0 3px rgba(251, 249, 246, 0.2);
 }
 
 .search-box__btn {
@@ -117,11 +113,11 @@ body {
 }
 
 .search-box__btn:hover {
-  color: #242424;
+  color: var(--royal-plum);
   background-color: #f2f4f7;
 }
 
-/* Nav Links */
+/* Nav Links (light text for royal plum header) */
 .nav__list {
   display: flex;
   align-items: center;
@@ -131,55 +127,29 @@ body {
 
 .nav__link {
   text-decoration: none;
-  color: #242424;
+  color: var(--ivory-surface);
   font-weight: 600;
   font-size: 15px;
   transition: color 0.2s ease;
 }
 
 .nav__link:hover {
-  color: #f06449;
+  color: #e8d5e5;
 }
 
 .nav__link--primary {
-  background-color: #242424;
-  color: #ffffff;
+  background-color: var(--ivory-surface);
+  color: var(--royal-plum);
   padding: 10px 20px;
   border-radius: 999px;
 }
 
 .nav__link--primary:hover {
-  background-color: #f06449;
-  color: #ffffff;
+  background-color: var(--marble-ivory);
+  color: var(--plum-dark);
 }
 
-/* Mobile Layout */
-@media (max-width: 768px) {
-  .nav {
-    flex-wrap: wrap;
-    padding: 14px 16px;
-  }
-
-  .nav__search {
-    order: 3;
-    max-width: 100%;
-    flex-basis: 100%;
-  }
-
-  .nav__list {
-    gap: 14px;
-  }
-
-  .nav__link {
-    font-size: 14px;
-  }
-
-  .nav__link--primary {
-    padding: 8px 14px;
-  }
-}
-
-
+/* Sort Header */
 .movie__header {
   display: flex;
   align-items: center;
@@ -216,17 +186,7 @@ body {
   box-shadow: 0 0 0 3px rgba(74, 37, 69, 0.12);
 }
 
-@media (max-width: 768px) {
-  .container {
-    padding: 16px;
-  }
-
-  .movie__header {
-    justify-content: space-between;
-  }
-}
-
-
+/* Movie Cards Grid */
 .movies__card--list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -276,14 +236,14 @@ body {
   color: #5a6270;
 }
 
-
+/* Footer */
 .footer {
   display: flex;
   flex-direction: column;
-  align-items: center; /* Centers the logo horizontally */
+  align-items: center;
   gap: 12px;
   padding: 24px;
-  background-color: var(  --plum-hover);
+  background-color: var(--plum-hover);
   color: white;
 }
 
@@ -291,7 +251,6 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
 }
 
 .footer__logo img {
@@ -302,6 +261,107 @@ body {
 }
 
 .footer__copyright {
- align-items: center;
+  text-align: center;
   font-size: 0.875rem;
+}
+
+/* Tablet & Smaller Screens */
+@media (max-width: 900px) {
+  .nav {
+    gap: 14px;
+    padding: 14px 20px;
+  }
+
+  .nav__search {
+    max-width: 300px;
+    margin-right: 0;
+  }
+
+  .nav__list {
+    gap: 16px;
+  }
+}
+
+/* Mobile Screens (Everything Centered) */
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+    text-align: center;
+  }
+
+  .row {
+    align-items: center;
+  }
+
+  .nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    padding: 14px 16px;
+  }
+
+  .nav__logo-img {
+    height: 34px;
+  }
+
+  .nav__search {
+    order: 3;
+    max-width: 100%;
+    flex-basis: 100%;
+    margin-right: 0;
+    margin-top: 6px;
+  }
+
+  .search-box__input {
+    padding: 10px 42px 10px 14px;
+    font-size: 14px;
+  }
+
+  .nav__list {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .nav__link {
+    font-size: 14px;
+  }
+
+  .nav__link--primary {
+    padding: 8px 14px;
+  }
+
+  .movie__header {
+    width: 100%;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .movies__card--list {
+    padding: 16px 0;
+  }
+}
+
+/* Extra-Small Phones */
+@media (max-width: 480px) {
+  .nav__list {
+    gap: 8px;
+  }
+
+  .nav__link {
+    font-size: 13px;
+  }
+
+  .nav__link--primary {
+    padding: 7px 12px;
+  }
+
+  .movie__header h2 {
+    font-size: 15px;
+  }
+
+  #filter {
+    padding: 7px 10px;
+    font-size: 13px;
+  }
 }

@@ -49,13 +49,22 @@
 // });
 
 
-
 const moviesHtml = document.querySelector('.movies__card--list');
 const searchInput = document.querySelector('.search-box__input');
 
 let allMovies = [];
 let currentSort = '';
 let currentSearch = '';
+let initialDynamicMovies = [];
+
+function getDynamicSix(movies) {
+  const copy = [...movies];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy.slice(0, 6);
+}
 
 function renderMovies(movies) {
   if (movies.length === 0) {
@@ -63,7 +72,8 @@ function renderMovies(movies) {
     return;
   }
 
-  moviesHtml.innerHTML = movies
+  const limitedMovies = movies.slice(0, 6);
+  moviesHtml.innerHTML = limitedMovies
     .map((movie) => {
       return `
         <div class="movie__card">
@@ -84,20 +94,31 @@ function renderMovies(movies) {
 
 function updateMoviesDisplay() {
   const query = currentSearch.trim().toLowerCase();
+  const sortOption = currentSort.trim();
+
+  // If no search or sort is active, show the dynamic 6 movies for this load/refresh
+  if (!query && !sortOption) {
+    renderMovies(initialDynamicMovies);
+    return;
+  }
 
   let filtered = allMovies.filter((movie) => {
     return (
       movie.title.toLowerCase().includes(query) ||
       movie.original_title.toLowerCase().includes(query) ||
       movie.director.toLowerCase().includes(query) ||
-      movie.release_date.includes(query)
+      String(movie.release_date).includes(query)
     );
   });
 
-  if (currentSort === 'A-Z') {
+  if (sortOption === 'A-Z') {
     filtered = [...filtered].sort((a, b) => a.title.localeCompare(b.title));
-  } else if (currentSort === 'Z-A') {
+  } else if (sortOption === 'Z-A') {
     filtered = [...filtered].sort((a, b) => b.title.localeCompare(a.title));
+  } else if (sortOption === 'Oldest') {
+    filtered = [...filtered].sort(
+      (a, b) => Number(a.release_date) - Number(b.release_date)
+    );
   }
 
   renderMovies(filtered);
@@ -106,6 +127,7 @@ function updateMoviesDisplay() {
 async function main() {
   const response = await fetch('https://ghibliapi.vercel.app/films');
   allMovies = await response.json();
+  initialDynamicMovies = getDynamicSix(allMovies);
   updateMoviesDisplay();
 }
 

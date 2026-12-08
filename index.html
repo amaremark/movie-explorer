@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome v5 for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script src="index.js" defer></script>
+</head>
+<body>
+    <section id="landing">
+        <header>
+            <nav class="nav">
+                <!-- Logo -->
+                <a href="#" class="nav__logo">
+                    <img src="./asset/mylogimg.webp" alt="Logo" class="nav__logo-img" />
+                </a>
+
+                <!-- Search Bar -->
+                <form class="nav__search" onsubmit="filterMovies(event)">
+                    <div class="search-box">
+                        <input
+                            type="search"
+                            class="search-box__input"
+                            placeholder="Search..."
+                            aria-label="Search"
+                        />
+                        <button type="submit" class="search-box__btn" aria-label="Search">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Nav Links -->
+               
+            </nav>
+        </header>
+
+        <main>
+            <section id="movies">
+   <div class="container">
+    <div class="row">
+          <div class="movie__header">
+            <h2>Sort:</h2>
+             <select  id="filter" onchange="filterMovies(event)">
+            <option value=" " disabled selected>Default</option>
+            <option value="A-Z">A - Z</option>
+            <option value="Z-A"> Z - A</option>
+            <option value="Oldest">Oldest</option>
+        </select>
+        </div>
+          </div>
+
+        <div class="movies__card--list">
+         <div class="movie__card">
+          <figure>
+            <img src="{url}" alt="">
+          </figure>
+          <h2 class="movie--title">
+
+          </h2>
+          <p class="movie__year">
+
+          </p>
+         </div>
+        </div>
+    </div>
+   </div>
+            </section>
+        </main>
+    </section>
+
+    <footer class="footer">
+  <a href="#" class="footer__logo">
+    <img src="./asset/mylogimg.webp" alt="Logo">
+  </a>
+  <p class="footer__copyright">&copy; 2026 Amare Abebe</p>
+</footer>
+</body>
+</html>

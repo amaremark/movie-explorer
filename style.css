@@ -346,6 +346,7 @@ header {
 @media (max-width: 480px) {
   .nav__list {
     gap: 8px;
+    display: block;
   }
 
   .nav__link {

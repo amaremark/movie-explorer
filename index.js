@@ -51,7 +51,7 @@
 
 const moviesHtml = document.querySelector('.movies__card--list');
 const searchInput = document.querySelector('.search-box__input');
-
+const spinner = document.querySelector('#moviesSpinner');
 let allMovies = [];
 let currentSort = '';
 let currentSearch = '';
@@ -66,7 +66,7 @@ function getDynamicSix(movies) {
   return copy.slice(0, 6);
 }
 
-function renderMovies(movies) {
+async function renderMovies(movies) {
   if (movies.length === 0) {
     moviesHtml.innerHTML = '<p class="movies__empty">No matching movies found.</p>';
     return;
@@ -90,6 +90,8 @@ function renderMovies(movies) {
       `;
     })
     .join('');
+    await delay(50000);
+  moviesHtml.innerHTML = cardsHtml;
 }
 
 function updateMoviesDisplay() {
@@ -125,9 +127,11 @@ function updateMoviesDisplay() {
 }
 
 async function main() {
+    spinner.classList.add('movies__spinner--visible');
   const response = await fetch('https://ghibliapi.vercel.app/films');
   allMovies = await response.json();
   initialDynamicMovies = getDynamicSix(allMovies);
+  spinner.classList.remove('movies__spinner--visible');
   updateMoviesDisplay();
 }
 

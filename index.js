@@ -152,3 +152,6 @@ searchInput.addEventListener('input', (event) => {
 });
 
 main();
+
+
+
